@@ -1,0 +1,4 @@
+result
+result-*
+# qmlls config quickshell writes when run from the checkout, see nix/devshells/default.nix
+src/.qmlls.ini

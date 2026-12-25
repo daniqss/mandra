@@ -1,0 +1,23 @@
+# project editor config for mitos
+# qmlls, nixd and treefmt come from the dev shell, so start the editor inside `nix develop`.
+# mitos only loads it once the workspace is trusted: run :workspace-trust in the repo.
+
+# format through treefmt so the editor, `nix fmt` and `nix flake check` agree
+[[language]]
+name = "qml"
+auto-format = true
+indent = { tab-width = 2, unit = "  " }
+language-servers = ["qmlls"]
+formatter = { command = "treefmt", args = ["--quiet", "--stdin", "%{buffer_name}"] }
+
+[[language]]
+name = "nix"
+auto-format = true
+language-servers = ["nixd"]
+formatter = { command = "treefmt", args = ["--quiet", "--stdin", "%{buffer_name}"] }
+
+[language-server.qmlls]
+command = "qmlls"
+
+[language-server.nixd]
+command = "nixd"
