@@ -80,15 +80,8 @@ Item {
 
         required property HyprlandToplevel modelData
         readonly property string appId: modelData.wayland?.appId ?? modelData.lastIpcObject.class ?? ""
-        readonly property DesktopEntry entry: {
-          // entries are scanned asynchronously, depend on them to look up again once loaded
-          const loaded = DesktopEntries.applications.values.length > 0;
-          return loaded ? DesktopEntries.heuristicLookup(appId) : null;
-        }
-        readonly property string iconName: entry?.icon ?? appId
         // empty when neither the entry nor the theme has an icon, the generic theme fallback looks out of place
-        // absolute paths (like nix store icons) aren't theme icons, so the check would reject them
-        readonly property string iconPath: iconName.startsWith("/") ? `file://${iconName}` : Quickshell.iconPath(iconName, true)
+        readonly property string iconPath: Apps.iconFor(appId, "")
 
         Layout.alignment: Qt.AlignHCenter
         implicitWidth: Sizes.workspace.appIcon

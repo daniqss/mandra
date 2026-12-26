@@ -198,9 +198,8 @@ PanelWindow {
             readonly property string icon: {
               if (card.modelData.image)
                 return card.modelData.image;
-              if (card.modelData.appIcon)
-                return Quickshell.iconPath(card.modelData.appIcon, true);
-              return "";
+              // apps often leave the icon out but name their desktop entry
+              return Apps.iconPath(card.modelData.appIcon, "") || Apps.iconFor(card.modelData.desktopEntry, "");
             }
 
             visible: icon !== ""

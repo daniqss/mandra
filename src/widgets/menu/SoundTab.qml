@@ -337,7 +337,7 @@ FocusScope {
                 IconImage {
                   Layout.preferredWidth: 22
                   Layout.preferredHeight: 22
-                  source: Quickshell.iconPath(app.appIcon, "audio-x-generic")
+                  source: Apps.iconFor(app.appIcon, "audio-x-generic")
                 }
 
                 Text {

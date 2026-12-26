@@ -15,19 +15,9 @@ FocusScope {
 
   readonly property string query: search.text.trim().toLowerCase()
 
-  readonly property var apps: {
-    const seen = new Set();
-    return DesktopEntries.applications.values.filter(e => {
-      if (e.noDisplay || seen.has(e.id))
-        return false;
-      seen.add(e.id);
-      return true;
-    });
-  }
-
   readonly property var results: {
     const counts = launches.counts;
-    return apps.map(e => ({
+    return Apps.launchable.map(e => ({
           entry: e,
           score: root.score(e, root.query),
           uses: counts[e.id] ?? 0
@@ -123,7 +113,7 @@ FocusScope {
         selected: ListView.isCurrentItem
         title: modelData.name
         subtitle: modelData.comment || modelData.genericName || ""
-        iconSource: Quickshell.iconPath(modelData.icon, "application-x-executable")
+        iconSource: Apps.iconPath(modelData.icon, "application-x-executable")
         onClicked: root.launch(modelData)
       }
 
