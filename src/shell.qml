@@ -1,5 +1,4 @@
 //@ pragma UseQApplication
-//@ pragma IconTheme MoreWaita
 //@ pragma DataDir $BASE/quickshell/mandra
 
 import Quickshell

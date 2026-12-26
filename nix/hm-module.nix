@@ -79,10 +79,34 @@ in {
 
           wallpaper = setting file ''
             image the shell draws as the wallpaper on every screen. unset draws none, so another
-            wallpaper program can be used. `mandra ipc call wallpaper set <path>` overrides it at runtime
+            wallpaper program can be used. the shell never changes it at runtime, a new value applies live
           '';
         };
       };
+    };
+
+    iconTheme = mkOption {
+      default = null;
+      example = lib.literalExpression ''
+        { name = "Papirus-Dark"; package = pkgs.papirus-icon-theme; }
+      '';
+      description = ''
+        icon theme the shell looks app icons up in, through quickshell's `QS_ICON_THEME`.
+        null leaves it to qt, the platform theme's (e.g. qt6ct) or the default one
+      '';
+      type = types.nullOr (types.submodule {
+        options = {
+          name = mkOption {
+            type = types.str;
+            description = "name of the theme, its directory under share/icons";
+          };
+          package = mkOption {
+            type = types.nullOr types.package;
+            default = null;
+            description = "package with the theme, installed with the shell. null when it's already installed";
+          };
+        };
+      });
     };
 
     systemd = {
@@ -106,7 +130,7 @@ in {
     {
       assertions = [(lib.hm.assertions.assertPlatform "programs.mandra" pkgs lib.platforms.linux)];
 
-      home.packages = [cfg.package];
+      home.packages = [cfg.package] ++ lib.optional (cfg.iconTheme.package or null != null) cfg.iconTheme.package;
 
       # a real file instead of a link into the store: the shell watches the file it
       # resolves to, so a link swapped on switch would go unnoticed, a rewrite doesn't
@@ -126,13 +150,14 @@ in {
           Documentation = "https://github.com/daniqss/mandra";
           PartOf = [cfg.systemd.target];
           After = [cfg.systemd.target];
-          # settings apply live, only a new package needs a restart
-          X-Restart-Triggers = [cfg.package];
+          # settings apply live, only a new package or icon theme needs a restart
+          X-Restart-Triggers = [cfg.package] ++ lib.optional (cfg.iconTheme != null) cfg.iconTheme.name;
         };
 
         Service = {
           ExecStart = lib.getExe cfg.package;
           Restart = "on-failure";
+          Environment = lib.optional (cfg.iconTheme != null) "QS_ICON_THEME=${cfg.iconTheme.name}";
         };
 
         Install.WantedBy = [cfg.systemd.target];

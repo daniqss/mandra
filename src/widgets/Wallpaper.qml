@@ -8,63 +8,23 @@ import qs.config
 
 // draws Settings.wallpaper behind everything on every screen, fading between images
 // when it changes. gifs and webps play. with no wallpaper set there are no windows
-// at all, so another wallpaper program can do the job instead
+// at all, so another wallpaper program can do the job instead. it only comes from
+// settings.json, change it there (with nix, `programs.mandra.settings.wallpaper`)
 //
 // ipc:
-// - mandra ipc call wallpaper set <path>  runtime override, kept in state.json
-// - mandra ipc call wallpaper get         the wallpaper in use
-// - mandra ipc call wallpaper reset       drop the override, back to settings.json
+// - mandra ipc call wallpaper get  the wallpaper in use
 Scope {
   id: root
 
   // file url for the wallpaper, with every path segment escaped so spaces, # or ? survive
   readonly property string source: Settings.wallpaper === "" ? "" : "file://" + Settings.wallpaper.split("/").map(encodeURIComponent).join("/")
 
-  // "" when the file can be read, the reason otherwise. ipc replies can't wait,
-  // so this reads the file synchronously and lets go of it right after
-  function check(file: string): string {
-    probe.error = "";
-    probe.path = file;
-    probe.waitForJob();
-    // loaded only says the path exists, a directory sets the error instead
-    const error = probe.error || (probe.loaded ? "" : "can't read it");
-    probe.path = "";
-    return error;
-  }
-
   IpcHandler {
     target: "wallpaper"
-
-    function set(path: string): string {
-      const file = Settings.expandPath(path.trim());
-      if (!file.startsWith("/"))
-        return `"${path}" isn't an absolute path`;
-      const error = root.check(file);
-      if (error !== "")
-        return `can't use ${file}: ${error}`;
-      Settings.setOverride("wallpaper", file);
-      return `wallpaper set to ${file}`;
-    }
 
     function get(): string {
       return Settings.wallpaper;
     }
-
-    function reset(): string {
-      const overridden = Settings.overrides.wallpaper !== undefined;
-      Settings.clearOverride("wallpaper");
-      const now = Settings.wallpaper === "" ? "no wallpaper" : Settings.wallpaper;
-      return overridden ? `override dropped, back to settings.json: ${now}` : `no override set, settings.json has: ${now}`;
-    }
-  }
-
-  FileView {
-    id: probe
-
-    property string error: ""
-
-    printErrors: false
-    onLoadFailed: e => error = FileViewError.toString(e)
   }
 
   // one of the two layers the wallpaper fades between. animated formats need AnimatedImage
