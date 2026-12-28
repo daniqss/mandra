@@ -32,11 +32,34 @@ Singleton {
     return map;
   }
 
-  // the desktop entry of an app id, window class or binary name, null if none
-  function lookup(appId: string): DesktopEntry {
+  // steam game shortcuts only run `steam steam://rungameid/<id>`, so key them by that id
+  readonly property var bySteamId: {
+    const map = {};
+    for (const e of entries) {
+      const m = (e.command ?? []).join(" ").match(/steam:\/\/rungameid\/(\d+)/);
+      if (m)
+        map[m[1]] = e;
+    }
+    return map;
+  }
+
+  // last resort for windows whose class matches nothing (e.g. cs2), their title is often the entry name
+  readonly property var byName: {
+    const map = {};
+    for (const e of entries) {
+      const name = (e.name ?? "").toLowerCase();
+      if (name !== "" && !map[name])
+        map[name] = e;
+    }
+    return map;
+  }
+
+  // the desktop entry of an app id, window class or binary name (or window title as a last resort), null if none
+  function lookup(appId: string, title: string): DesktopEntry {
     if (!appId || entries.length === 0)
       return null;
-    return DesktopEntries.heuristicLookup(appId) ?? byExec[appId.toLowerCase()] ?? null;
+    const steamId = appId.match(/^steam_app_(\d+)$/)?.[1];
+    return DesktopEntries.heuristicLookup(appId) ?? byExec[appId.toLowerCase()] ?? (steamId ? bySteamId[steamId] : null) ?? (title ? byName[title.toLowerCase()] : null) ?? null;
   }
 
   // resolves an icon name or path, "" when the theme lacks it and there is no fallback
@@ -53,8 +76,8 @@ Singleton {
     return fallback ? Quickshell.iconPath(fallback, true) : "";
   }
 
-  function iconFor(appId: string, fallback: string): string {
-    const icon = iconPath(lookup(appId)?.icon ?? "", "");
+  function iconFor(appId: string, fallback: string, title: string): string {
+    const icon = iconPath(lookup(appId, title)?.icon ?? "", "");
     return icon !== "" ? icon : iconPath(appId, fallback);
   }
 }

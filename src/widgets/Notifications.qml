@@ -199,7 +199,7 @@ PanelWindow {
               if (card.modelData.image)
                 return card.modelData.image;
               // apps often leave the icon out but name their desktop entry
-              return Apps.iconPath(card.modelData.appIcon, "") || Apps.iconFor(card.modelData.desktopEntry, "");
+              return Apps.iconPath(card.modelData.appIcon, "") || Apps.iconFor(card.modelData.desktopEntry, "", "");
             }
 
             visible: icon !== ""

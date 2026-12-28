@@ -81,7 +81,7 @@ Item {
         required property HyprlandToplevel modelData
         readonly property string appId: modelData.wayland?.appId ?? modelData.lastIpcObject.class ?? ""
         // empty when neither the entry nor the theme has an icon, the generic theme fallback looks out of place
-        readonly property string iconPath: Apps.iconFor(appId, "")
+        readonly property string iconPath: Apps.iconFor(appId, "", modelData.title)
 
         Layout.alignment: Qt.AlignHCenter
         implicitWidth: Sizes.workspace.appIcon
