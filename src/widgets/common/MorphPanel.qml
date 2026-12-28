@@ -1,7 +1,5 @@
 import QtQuick
 
-import qs.config
-
 // two page MorphStack switching between a compact and a full layout with `expanded`.
 // `morph` is where the panel sits between both (0 compact, 1 full), handy to move things along with the morph
 MorphStack {

@@ -7,6 +7,8 @@ import QtQuick
 Singleton {
   id: root
 
+  // Networking.devices is an ObjectModel, its qmltypes only carry an opaque stub of it
+  // qmllint disable missing-property
   readonly property WifiDevice wifiDevice: {
     for (const d of Networking.devices.values)
       if (d.type === DeviceType.Wifi)
@@ -19,6 +21,7 @@ Singleton {
         return d;
     return null;
   }
+  // qmllint enable missing-property
 
   property list<AccessPoint> networks: []
   readonly property AccessPoint active: networks.find(n => n.active) ?? null
@@ -74,7 +77,7 @@ Singleton {
     readonly property int frequency: 0
     readonly property int strength: Math.round((network.signalStrength ?? 0) * 100)
     readonly property bool active: network.connected
-    readonly property bool isSecure: network.security !== WifiSecurityType.None
+    readonly property bool isSecure: network.security !== WifiSecurityType.Open // qmllint disable unresolved-type
     readonly property string security: isSecure ? "secured" : ""
     readonly property string icon: {
       if (!active)

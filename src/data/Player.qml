@@ -10,7 +10,7 @@ import Quickshell.Services.Mpris
 Singleton {
   id: root
 
-  readonly property MprisPlayer player: Mpris.players.values.find(p => `${p.identity}${p.dbusName}`.toLowerCase().includes("spotify")) ?? null
+  readonly property MprisPlayer player: Mpris.players.values.find(p => `${p.identity}${p.dbusName}`.toLowerCase().includes("spotify")) ?? null // qmllint disable missing-property
 
   readonly property bool available: player !== null
   readonly property string title: player?.trackTitle ?? ""

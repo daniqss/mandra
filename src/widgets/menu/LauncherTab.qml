@@ -77,7 +77,7 @@ FocusScope {
   FileView {
     id: launchesFile
     path: Quickshell.dataPath("launches.json")
-    adapter: launches
+    adapter: launches // qmllint disable missing-type
     // missing until the first launch
     printErrors: false
   }

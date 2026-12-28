@@ -78,7 +78,7 @@ Singleton {
   FileView {
     id: recentsFile
     path: Quickshell.dataPath("emoji.json")
-    adapter: recents
+    adapter: recents // qmllint disable missing-type
     // missing until the first emoji is picked
     printErrors: false
   }

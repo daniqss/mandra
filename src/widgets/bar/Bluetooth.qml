@@ -4,8 +4,8 @@ import QtQuick
 import qs.data
 
 BarIndicator {
-  readonly property BT.BluetoothAdapter adapter: BT.Bluetooth.defaultAdapter
-  readonly property var connectedDevices: BT.Bluetooth.devices.values.filter(d => d.connected)
+  readonly property BT.BluetoothAdapter adapter: BT.Bluetooth.defaultAdapter // qmllint disable unresolved-type
+  readonly property var connectedDevices: BT.Bluetooth.devices.values.filter(d => d.connected) // qmllint disable missing-property
 
   visible: adapter !== null
   label: connectedDevices.map(d => d.name).join(", ")

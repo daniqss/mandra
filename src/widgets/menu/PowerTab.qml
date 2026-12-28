@@ -44,7 +44,7 @@ FocusScope {
 
   property int current: 0
 
-  readonly property var batteries: UPower.devices.values.filter(d => d.isPresent && d.type !== UPowerDeviceType.LinePower && d.type !== UPowerDeviceType.Unknown).sort((a, b) => b.isLaptopBattery - a.isLaptopBattery)
+  readonly property var batteries: UPower.devices.values.filter(d => d.isPresent && d.type !== UPowerDeviceType.LinePower && d.type !== UPowerDeviceType.Unknown).sort((a, b) => b.isLaptopBattery - a.isLaptopBattery) // qmllint disable missing-property
 
   function activate(): void {
     current = 0;

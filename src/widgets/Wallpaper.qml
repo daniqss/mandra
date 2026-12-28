@@ -36,7 +36,7 @@ Scope {
     property string wanted: ""
     property size decodeSize
     readonly property bool animated: /\.(gif|webp)$/i.test(wanted)
-    readonly property int status: item ? (item as Image).status : Image.Null
+    readonly property int imageStatus: item ? (item as Image).status : Image.Null
 
     anchors.fill: parent
     opacity: 0
@@ -73,7 +73,7 @@ Scope {
   Variants {
     model: root.source !== "" ? Quickshell.screens : []
 
-    PanelWindow {
+    PanelWindow { // qmllint disable uncreatable-type
       id: window
 
       required property ShellScreen modelData
@@ -107,16 +107,16 @@ Scope {
           if (source === "" || front?.wanted === source)
             return;
           const back = front === first ? second : first;
-          if (back.wanted === source && back.status === Image.Ready)
+          if (back.wanted === source && back.imageStatus === Image.Ready)
             show(back);
           else
             back.wanted = source;
         }
 
         function loaded(image: Picture): void {
-          if (image.status === Image.Ready && image.wanted === source)
+          if (image.imageStatus === Image.Ready && image.wanted === source)
             show(image);
-          else if (image.status === Image.Error)
+          else if (image.imageStatus === Image.Error)
             console.warn(`mandra: can't load wallpaper ${image.wanted}`);
         }
 
@@ -141,14 +141,14 @@ Scope {
           id: first
 
           decodeSize: stack.decodeSize
-          onStatusChanged: stack.loaded(this)
+          onImageStatusChanged: stack.loaded(this)
         }
 
         Picture {
           id: second
 
           decodeSize: stack.decodeSize
-          onStatusChanged: stack.loaded(this)
+          onImageStatusChanged: stack.loaded(this)
         }
 
         NumberAnimation {

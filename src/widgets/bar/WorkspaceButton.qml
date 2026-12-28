@@ -1,12 +1,12 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Widgets
 
 import qs.config
 import qs.data
+import qs.widgets.bar
 import qs.widgets.common
 
 Item {
@@ -79,7 +79,7 @@ Item {
         id: appIcon
 
         required property HyprlandToplevel modelData
-        readonly property string appId: modelData.wayland?.appId ?? modelData.lastIpcObject.class ?? ""
+        readonly property string appId: modelData.wayland?.appId ?? modelData.lastIpcObject.class ?? "" // qmllint disable missing-property redundant-optional-chaining
         // empty when neither the entry nor the theme has an icon, the generic theme fallback looks out of place
         readonly property string iconPath: Apps.iconFor(appId, "", modelData.title)
 
@@ -131,6 +131,6 @@ Item {
   Timer {
     interval: Sizes.workspace.dragSwitchDelay
     running: dropArea.containsDrag && !wsButton.active
-    onTriggered: WsData.focusWorkspaceOn(wsButton.wsIndex, root.bar.screen)
+    onTriggered: WsData.focusWorkspaceOn(wsButton.wsIndex, wsButton.workspaces.screen)
   }
 }

@@ -47,7 +47,7 @@ Scope {
   Variants {
     model: Quickshell.screens
 
-    PanelWindow {
+    PanelWindow { // qmllint disable uncreatable-type
       id: panel
 
       required property ShellScreen modelData

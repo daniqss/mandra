@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC
-import Quickshell
 import Quickshell.Bluetooth as BT
 
 import qs.config
@@ -13,11 +12,11 @@ import qs.widgets.common
 FocusScope {
   id: root
 
-  readonly property BT.BluetoothAdapter adapter: BT.Bluetooth.defaultAdapter
+  readonly property BT.BluetoothAdapter adapter: BT.Bluetooth.defaultAdapter // qmllint disable unresolved-type
 
   readonly property var devices: {
     const rank = d => d.connected ? 0 : d.paired ? 1 : 2;
-    return (adapter?.devices.values ?? []).slice().sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+    return (adapter?.devices.values ?? []).slice().sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name)); // qmllint disable missing-property
   }
 
   function activate(): void {

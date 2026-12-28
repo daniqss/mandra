@@ -17,7 +17,7 @@ import qs.widgets.common
 FocusScope {
   id: root
 
-  readonly property list<PwNode> nodes: Pipewire.nodes.values.filter(n => n.audio !== null)
+  readonly property list<PwNode> nodes: Pipewire.nodes.values.filter(n => n.audio !== null) // qmllint disable missing-property
   readonly property list<PwNode> sinks: nodes.filter(n => n.type === PwNodeType.AudioSink)
   readonly property list<PwNode> sources: nodes.filter(n => n.type === PwNodeType.AudioSource)
   readonly property list<PwNode> streams: nodes.filter(n => n.type === PwNodeType.AudioOutStream)
@@ -316,7 +316,7 @@ FocusScope {
           readonly property string appName: props["application.name"] || root.nodeName(modelData)
           readonly property string mediaName: props["media.name"] ?? ""
           readonly property string appIcon: props["application.icon-name"] || props["application.process.binary"] || ""
-          readonly property PwNode target: Pipewire.linkGroups.values.find(g => g.source?.id === modelData.id)?.target ?? null
+          readonly property PwNode target: Pipewire.linkGroups.values.find(g => g.source?.id === modelData.id)?.target ?? null // qmllint disable missing-property
           readonly property bool picking: root.pickingId === modelData.id
 
           Layout.fillWidth: true

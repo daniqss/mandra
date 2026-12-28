@@ -9,7 +9,7 @@ import qs.config
 import qs.widgets.common
 import qs.data
 
-PanelWindow {
+PanelWindow { // qmllint disable uncreatable-type
   id: root
 
   // reload feedback is shown as just another card in this stack
@@ -34,7 +34,7 @@ PanelWindow {
     item: column
   }
 
-  visible: NotificationService.model.values.length > 0 || root.reloadShown
+  visible: NotificationService.model.values.length > 0 || root.reloadShown // qmllint disable missing-property
 
   // turn quickshell's own reload popup into a card in our notification stack
   Connections {

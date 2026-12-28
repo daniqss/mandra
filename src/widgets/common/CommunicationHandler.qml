@@ -32,7 +32,7 @@ Scope {
           arg: arg,
           name: arg === "" ? `${target}-${c.name}` : `${target}-${c.name}-${arg}`
         });
-    }
+    } // qmllint disable import
     return list;
   }
 
@@ -69,12 +69,15 @@ Scope {
   Instantiator {
     model: root.shortcuts
 
-    delegate: GlobalShortcut {
-      required property var modelData
+    // an explicit Component, qmllint cannot tell GlobalShortcut is a delegate otherwise
+    delegate: Component {
+      GlobalShortcut { // qmllint disable unresolved-type
+        required property var modelData
 
-      name: modelData.name
-      description: modelData.command.description ?? ""
-      onPressed: modelData.command.run(modelData.arg)
+        name: modelData.name
+        description: modelData.command.description ?? ""
+        onPressed: modelData.command.run(modelData.arg)
+      }
     }
   }
 }

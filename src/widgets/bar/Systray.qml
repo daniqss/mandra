@@ -11,7 +11,7 @@ import qs.widgets.common
 
 ColumnLayout {
   id: sysTrayColumn
-  visible: SystemTray.items.values.some(i => !i.icon.includes("spotify-linux-32"))
+  visible: SystemTray.items.values.some(i => !i.icon.includes("spotify-linux-32")) // qmllint disable missing-property
   Layout.alignment: Qt.AlignHCenter
   spacing: Sizes.bar.traySpacing
 
@@ -89,7 +89,7 @@ ColumnLayout {
       QsMenuOpener {
         id: menuOpener
 
-        menu: trayItem.modelData.menu
+        menu: trayItem.modelData.menu as QsMenuHandle
       }
 
       PopupWindow {
@@ -100,6 +100,7 @@ ColumnLayout {
         // close instantly when it opens before the cursor reaches it
         property bool armed: false
 
+        // qmllint disable missing-property unqualified unresolved-type
         anchor.window: trayItem.QsWindow.window
         anchor.rect.x: Sizes.bar.width
         anchor.rect.y: menuPopup.anchorY
@@ -107,6 +108,7 @@ ColumnLayout {
         anchor.rect.height: 1
         anchor.edges: Edges.Right
         anchor.gravity: Edges.Right | Edges.Top
+        // qmllint enable missing-property unqualified unresolved-type
 
         visible: false
         color: "transparent"

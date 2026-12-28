@@ -6,7 +6,6 @@ import Quickshell.Io
 
 import qs.config
 import qs.data
-import qs.widgets.common
 
 // cliphist history with a preview of the selected entry; enter copies it back,
 // shift+delete removes it. images show a thumbnail and can be dragged out to
@@ -170,7 +169,7 @@ FocusScope {
           onPositionChanged: mouse => {
             if (!pressed || dragging || !modelData.isImage || thumb === "")
               return;
-            if (Math.hypot(mouse.x - pressPos.x, mouse.y - pressPos.y) < Qt.styleHints.startDragDistance)
+            if (Math.hypot(mouse.x - pressPos.x, mouse.y - pressPos.y) < Application.styleHints.startDragDistance)
               return;
             dragging = true;
             const uris = root.dragUris(modelData);

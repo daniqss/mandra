@@ -75,7 +75,7 @@ Singleton {
 
   FileView {
     path: Settings.colorsFile
-    adapter: jsonAdapter
+    adapter: jsonAdapter // qmllint disable missing-type
     watchChanges: true
     onFileChanged: reload()
   }

@@ -15,12 +15,12 @@ Singleton {
   readonly property string home: Quickshell.env("HOME")
   readonly property string path: Quickshell.env("MANDRA_SETTINGS") || `${Quickshell.env("XDG_CONFIG_HOME") || home + "/.config"}/mandra/settings.json`
 
-  readonly property WindowSettings window: adapter.window
-  readonly property FontSettings fonts: adapter.fonts
-  readonly property list<string> terminal: adapter.terminal
-  readonly property string emojiData: adapter.emojiData || (Quickshell.env("QS_EMOJI_DATA") ?? "")
-  readonly property string colorsFile: adapter.colorsFile || Quickshell.dataPath("colors.json")
-  readonly property string wallpaper: expandPath(adapter.wallpaper)
+  readonly property WindowSettings window: jsonAdapter.window
+  readonly property FontSettings fonts: jsonAdapter.fonts
+  readonly property list<string> terminal: jsonAdapter.terminal
+  readonly property string emojiData: jsonAdapter.emojiData || (Quickshell.env("QS_EMOJI_DATA") ?? "")
+  readonly property string colorsFile: jsonAdapter.colorsFile || Quickshell.dataPath("colors.json")
+  readonly property string wallpaper: expandPath(jsonAdapter.wallpaper)
 
   // `~/...` and `file://...` to a plain path
   function expandPath(path: string): string {
@@ -57,7 +57,7 @@ Singleton {
 
   // declared outside the FileView so its id lives in the root scope
   JsonAdapter {
-    id: adapter
+    id: jsonAdapter
 
     readonly property WindowSettings window: WindowSettings {}
     readonly property FontSettings fonts: FontSettings {}
@@ -71,7 +71,7 @@ Singleton {
     id: file
 
     path: root.path
-    adapter: adapter
+    adapter: jsonAdapter // qmllint disable missing-type
     // a missing file is fine, it just means defaults
     printErrors: false
     // read before the first frame so the bar doesn't jump from the defaults
@@ -86,11 +86,11 @@ Singleton {
         // the adapter already warned, keep what was there
         return;
       }
-      root.restoreMissing(adapter, Defaults.settings, json);
+      root.restoreMissing(jsonAdapter, Defaults.settings, json);
     }
     onLoadFailed: error => {
       if (error === FileViewError.FileNotFound)
-        root.restoreMissing(adapter, Defaults.settings, {});
+        root.restoreMissing(jsonAdapter, Defaults.settings, {});
       else
         console.warn(`mandra: can't read settings from ${root.path}: ${FileViewError.toString(error)}`);
     }

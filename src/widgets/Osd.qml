@@ -141,7 +141,7 @@ Scope {
   LazyLoader {
     active: osdReveal.active
 
-    PanelWindow {
+    PanelWindow { // qmllint disable uncreatable-type
       id: osdWindow
 
       // only anchored to the right, so it sits vertically centered on that edge.
