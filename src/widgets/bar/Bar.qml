@@ -206,6 +206,7 @@ Scope {
               Network {}
               Bluetooth {}
               Vpn {}
+              Dictation {}
             }
             Separator {}
             Battery {
