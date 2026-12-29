@@ -87,7 +87,6 @@ FocusScope {
 
         PasswordField {
           auth: root.auth
-          focus: true
         }
 
         Text {
