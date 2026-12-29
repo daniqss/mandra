@@ -13,6 +13,8 @@ FocusScope {
 
   required property AuthSession auth
   required property Reveal reveal
+  // the password input, to give it the focus back
+  readonly property alias field: passwordField.input
   // above the password field, inside its card
   property alias header: headerColumn.data
   // below the card
@@ -52,7 +54,7 @@ FocusScope {
 
     ColumnLayout {
       anchors.centerIn: parent
-      spacing: Sizes.auth.spacing
+      spacing: 0
 
       ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
@@ -65,6 +67,8 @@ FocusScope {
           font.family: Fonts.mono
           font.pointSize: Fonts.size.clock
           font.weight: 700
+          // a style name set by the platform theme (qt6ct) would win over the weight
+          font.styleName: ""
         }
 
         Text {
@@ -78,6 +82,7 @@ FocusScope {
 
       AuthCard {
         Layout.alignment: Qt.AlignHCenter
+        Layout.topMargin: Sizes.auth.spacing
 
         ColumnLayout {
           id: headerColumn
@@ -86,6 +91,7 @@ FocusScope {
         }
 
         PasswordField {
+          id: passwordField
           auth: root.auth
         }
 
@@ -105,7 +111,8 @@ FocusScope {
       ColumnLayout {
         id: footerColumn
         Layout.alignment: Qt.AlignHCenter
-        visible: children.length > 0
+        // no gap while it is empty
+        Layout.topMargin: implicitHeight > 0 ? Sizes.auth.spacing : 0
         spacing: Sizes.auth.spacing
       }
     }

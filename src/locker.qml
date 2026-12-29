@@ -52,7 +52,6 @@ ShellRoot {
 
   PamSession {
     id: session
-    config: "mandra-locker"
     onSucceeded: root.leave()
   }
 
@@ -105,22 +104,13 @@ ShellRoot {
         root.unlockIfCovered();
     }
 
-    PanelWindow { // qmllint disable uncreatable-type
+    ScreenWindow {
       id: cover
 
-      required property ShellScreen modelData
       property bool drawn: false
 
       onDrawnChanged: root.unlockIfCovered()
 
-      screen: modelData
-      anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-      }
-      exclusionMode: ExclusionMode.Ignore
       color: "transparent"
 
       WlrLayershell.layer: WlrLayer.Overlay

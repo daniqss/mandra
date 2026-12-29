@@ -8,8 +8,6 @@ import qs.data
 AuthSession {
   id: root
 
-  property alias config: pam.config
-
   onStarted: {
     if (!pam.start())
       error("Can't start PAM");
@@ -18,6 +16,7 @@ AuthSession {
 
   PamContext {
     id: pam
+    config: "mandra-locker"
 
     onPamMessage: {
       if (responseRequired)

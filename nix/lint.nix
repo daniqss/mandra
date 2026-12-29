@@ -38,7 +38,7 @@ in
     done
 
     # absolute paths, relative ones make qmllint miss the synthesized qmldirs
-    qmllint ${lib.concatMapStringsSep " " (p: "-I ${p}") (["$vfs"] ++ importPaths)} \
+    qmllint --max-warnings 0 ${lib.concatMapStringsSep " " (p: "-I ${p}") (["$vfs"] ++ importPaths)} \
       $(find $vfs/qs -name '*.qml' | sort)
 
     touch $out

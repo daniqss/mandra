@@ -10,13 +10,14 @@ InputFrame {
   id: root
 
   required property AuthSession auth
+  readonly property alias input: field
 
   icon: auth.wrong ? "lock_reset" : "lock"
   accent: auth.wrong ? Colors.error : Colors.primary
-  focused: input.activeFocus || auth.wrong
+  focused: field.activeFocus || auth.wrong
 
   TextInput {
-    id: input
+    id: field
     Layout.fillWidth: true
     focus: true
     clip: true
@@ -38,10 +39,10 @@ InputFrame {
 
     Text {
       anchors.verticalCenter: parent.verticalCenter
-      visible: input.text === ""
+      visible: field.text === ""
       text: root.auth.busy ? "Authenticating…" : "Password"
       color: Colors.outline
-      font: input.font
+      font: field.font
     }
   }
 }

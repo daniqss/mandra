@@ -86,19 +86,9 @@ ShellRoot {
   Variants {
     model: Quickshell.screens
 
-    PanelWindow { // qmllint disable uncreatable-type
+    ScreenWindow {
       id: window
 
-      required property ShellScreen modelData
-
-      screen: modelData
-      anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-      }
-      exclusionMode: ExclusionMode.Ignore
       // what's left behind the slide, until the session draws something
       color: "black"
 
@@ -108,20 +98,6 @@ ShellRoot {
 
       AuthScreen {
         id: screen
-
-        property TextInput field: null
-
-        // the password input is somewhere inside the screen
-        function findField(item: Item): TextInput {
-          if (item instanceof TextInput)
-            return item as TextInput;
-          for (const child of item.children) {
-            const found = findField(child);
-            if (found)
-              return found;
-          }
-          return null;
-        }
 
         // from the password down to the power buttons through the selectors, instead of
         // top to bottom: a tab and an enter after the password shouldn't power off. a selector
@@ -143,7 +119,6 @@ ShellRoot {
         focus: true
         auth: login
         reveal: slide
-        Component.onCompleted: field = findField(this)
         Keys.onTabPressed: cycle(1)
         Keys.onBacktabPressed: cycle(-1)
 

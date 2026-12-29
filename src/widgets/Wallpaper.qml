@@ -5,6 +5,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 
 import qs.config
+import qs.widgets.common
 
 // draws Settings.wallpaper behind everything on every screen, fading between images
 // when it changes. gifs and webps play. with no wallpaper set there are no windows
@@ -70,20 +71,9 @@ Scope {
   Variants {
     model: Settings.wallpaperUrl !== "" ? Quickshell.screens : []
 
-    PanelWindow { // qmllint disable uncreatable-type
+    ScreenWindow {
       id: window
 
-      required property ShellScreen modelData
-
-      screen: modelData
-      anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-      }
-      // under the bar too, and taking no space from anyone
-      exclusionMode: ExclusionMode.Ignore
       color: Colors.background
 
       WlrLayershell.layer: WlrLayer.Background
