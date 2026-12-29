@@ -13,6 +13,7 @@
   bottom,
   cava,
   cliphist,
+  getent,
   iproute2,
   libnotify,
   networkmanager,
@@ -23,7 +24,7 @@
     name = "mandra-fonts";
     paths = [material-symbols material-icons];
   };
-  runtimePrograms = [bottom cava cliphist iproute2 libnotify networkmanager pipewire wl-clipboard];
+  runtimePrograms = [bottom cava cliphist getent iproute2 libnotify networkmanager pipewire wl-clipboard];
 in
   stdenvNoCC.mkDerivation {
     pname = "mandra";
@@ -48,14 +49,20 @@ in
       cp -r . $out/share/mandra
       ln -s ${fonts}/share/fonts $out/share/fonts
 
-      # every quickshell subcommand works through it (mandra ipc call ..., mandra log, ...).
+      # one wrapper per entry point, all in the same config dir. every quickshell subcommand
+      # works through them (mandra ipc call ..., mandra log, ...).
       # MANDRA_CONFIG is only for the dev shell, which points it at the checkout
-      makeWrapper ${lib.getExe quickshell} $out/bin/mandra \
-        --add-flags '--path "''${MANDRA_CONFIG:-'"$out"'/share/mandra}"' \
-        --set-default QS_EMOJI_DATA ${unicode-emoji}/share/unicode/emoji/emoji-test.txt \
-        --suffix XDG_DATA_DIRS : ${fonts}/share \
-        --prefix QT_PLUGIN_PATH : ${kdePackages.qtimageformats}/${kdePackages.qtbase.qtPluginPrefix} \
-        --suffix PATH : ${lib.makeBinPath runtimePrograms}
+      wrapEntry() {
+        makeWrapper ${lib.getExe quickshell} "$out/bin/$1" \
+          --add-flags '--path "''${MANDRA_CONFIG:-'"$out"'/share/mandra}/'"$2"'"' \
+          --set-default QS_EMOJI_DATA ${unicode-emoji}/share/unicode/emoji/emoji-test.txt \
+          --suffix XDG_DATA_DIRS : ${fonts}/share \
+          --prefix QT_PLUGIN_PATH : ${kdePackages.qtimageformats}/${kdePackages.qtbase.qtPluginPrefix} \
+          --suffix PATH : ${lib.makeBinPath runtimePrograms}
+      }
+      wrapEntry mandra shell.qml
+      wrapEntry mandra-locker locker.qml
+      wrapEntry mandra-greeter greeter.qml
 
       runHook postInstall
     '';
