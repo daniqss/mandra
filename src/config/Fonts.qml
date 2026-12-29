@@ -15,6 +15,7 @@ Singleton {
     readonly property real workspace: 10
     readonly property real medium: 11
     readonly property real large: 14
+    readonly property real clock: 80
   }
 
   // pixel sizes for material symbols

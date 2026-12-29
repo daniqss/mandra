@@ -16,9 +16,6 @@ import qs.config
 Scope {
   id: root
 
-  // file url for the wallpaper, with every path segment escaped so spaces, # or ? survive
-  readonly property string source: Settings.wallpaper === "" ? "" : "file://" + Settings.wallpaper.split("/").map(encodeURIComponent).join("/")
-
   IpcHandler {
     target: "wallpaper"
 
@@ -71,7 +68,7 @@ Scope {
   }
 
   Variants {
-    model: root.source !== "" ? Quickshell.screens : []
+    model: Settings.wallpaperUrl !== "" ? Quickshell.screens : []
 
     PanelWindow { // qmllint disable uncreatable-type
       id: window
@@ -100,7 +97,7 @@ Scope {
 
         // the image on top, the other one loads the next wallpaper underneath
         property Picture front: null
-        readonly property string source: root.source
+        readonly property string source: Settings.wallpaperUrl
         readonly property size decodeSize: Qt.size(window.modelData.width * window.modelData.devicePixelRatio, window.modelData.height * window.modelData.devicePixelRatio)
 
         function load(): void {

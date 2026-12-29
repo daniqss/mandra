@@ -6,6 +6,7 @@ import Quickshell
 
 import qs.config
 import qs.data
+import qs.widgets.common
 
 // emoji picker in the spirit of whatsapp's: recently used first, then every
 // category in unicode order, a bar to jump between categories and a search

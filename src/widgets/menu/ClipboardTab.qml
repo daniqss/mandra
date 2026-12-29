@@ -6,6 +6,7 @@ import Quickshell.Io
 
 import qs.config
 import qs.data
+import qs.widgets.common
 
 // cliphist history with a preview of the selected entry; enter copies it back,
 // shift+delete removes it. images show a thumbnail and can be dragged out to

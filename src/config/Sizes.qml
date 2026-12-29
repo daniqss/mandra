@@ -92,6 +92,13 @@ Singleton {
     readonly property int menuWidth: 220
   }
 
+  // locker and greeter
+  component AuthSizes: QtObject {
+    readonly property int cardWidth: 360
+    readonly property int spacing: 28
+    readonly property int slideDuration: 450
+  }
+
   readonly property WindowSizes window: WindowSizes {}
   readonly property WorkspaceSizes workspace: WorkspaceSizes {}
   readonly property BarSizes bar: BarSizes {
@@ -102,4 +109,5 @@ Singleton {
   readonly property OsdSizes osd: OsdSizes {}
   readonly property MenuSizes menu: MenuSizes {}
   readonly property PopupSizes popup: PopupSizes {}
+  readonly property AuthSizes auth: AuthSizes {}
 }

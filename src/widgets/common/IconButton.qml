@@ -1,7 +1,6 @@
 import QtQuick
 
 import qs.config
-import qs.widgets.common
 
 // round material symbol button, filled with the accent when `active`
 MouseArea {

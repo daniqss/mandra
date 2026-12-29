@@ -21,6 +21,8 @@ Singleton {
   readonly property string emojiData: jsonAdapter.emojiData || (Quickshell.env("QS_EMOJI_DATA") ?? "")
   readonly property string colorsFile: jsonAdapter.colorsFile || Quickshell.dataPath("colors.json")
   readonly property string wallpaper: expandPath(jsonAdapter.wallpaper)
+  // file url for the wallpaper, with every path segment escaped so spaces, # or ? survive
+  readonly property string wallpaperUrl: wallpaper === "" ? "" : "file://" + wallpaper.split("/").map(encodeURIComponent).join("/")
 
   // `~/...` and `file://...` to a plain path
   function expandPath(path: string): string {
